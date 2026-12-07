@@ -106,8 +106,11 @@ def limpiar_hechas(tareas):
     - Si no hay tareas hechas, la lista no cambia y se devuelve [].
     """
     quitadas = []
+    pendientes = []
     for tarea in tareas:
         if tarea["hecha"]:
-            tareas.remove(tarea)
             quitadas.append(tarea)
+        else:
+            pendientes.append(tarea)
+    tareas[:] = pendientes
     return quitadas

@@ -199,3 +199,11 @@ def test_limpiar_hechas_en_lista_vacia_devuelve_lista_vacia():
     tareas = []
     assert limpiar_hechas(tareas) == []
     assert tareas == []
+
+
+def test_limpiar_hechas_quita_varias_hechas_seguidas():
+    tareas = tareas_de_ejemplo()
+    completar(tareas, 1)
+    quitadas = limpiar_hechas(tareas)
+    assert [tarea["id"] for tarea in quitadas] == [1, 2]
+    assert [tarea["id"] for tarea in tareas] == [3]
