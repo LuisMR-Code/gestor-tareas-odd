@@ -23,7 +23,7 @@ def tareas_de_ejemplo():
 def test_agregar_devuelve_la_tarea_y_la_pone_al_final():
     tareas = [{"id": 1, "titulo": "Estudiar", "hecha": False}]
     tarea = agregar(tareas, "Leer")
-    assert tarea == {"id": 2, "titulo": "Leer", "hecha": False}
+    assert tarea == {"id": 2, "titulo": "Leer", "hecha": False, "prioridad": "media"}
     assert tareas[-1] == tarea
     assert len(tareas) == 2
 
@@ -207,3 +207,28 @@ def test_limpiar_hechas_quita_varias_hechas_seguidas():
     quitadas = limpiar_hechas(tareas)
     assert [tarea["id"] for tarea in quitadas] == [1, 2]
     assert [tarea["id"] for tarea in tareas] == [3]
+
+
+# prioridad
+
+
+def test_agregar_sin_prioridad_usa_media():
+    tarea = agregar([], "Leer")
+    assert tarea == {"id": 1, "titulo": "Leer", "hecha": False, "prioridad": "media"}
+
+
+@pytest.mark.parametrize(
+    "prioridad, esperada",
+    [("alta", "alta"), ("  Alta ", "alta"), (" MEDIA ", "media"), ("Baja", "baja")],
+)
+def test_agregar_normaliza_la_prioridad(prioridad, esperada):
+    tarea = agregar([], "Leer", prioridad)
+    assert tarea["prioridad"] == esperada
+
+
+@pytest.mark.parametrize("prioridad", ["urgente", "", "   ", "altas"])
+def test_agregar_prioridad_no_valida_da_error(prioridad):
+    tareas = []
+    with pytest.raises(ValueError, match="La prioridad debe ser alta, media o baja"):
+        agregar(tareas, "Leer", prioridad)
+    assert tareas == []

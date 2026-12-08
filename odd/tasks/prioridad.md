@@ -23,7 +23,7 @@ Criterios de aceptación:
 
 ## Tasks
 
-- [ ] T1 · S2, S3, S9 · Validar la prioridad y agregar tareas con prioridad (criterios 1 a 4) · commit: pendiente
+- [x] T1 · S2, S3, S9 · Validar la prioridad y agregar tareas con prioridad (criterios 1 a 4) · commit: feat: agregar tareas con prioridad
 - [ ] T2 · S4, S9 · Implementar `cambiar_prioridad` (criterios 5 y 6) · commit: pendiente
 - [ ] T3 · S5, S7, S9 · Implementar `ordenar_por_prioridad` (criterios 7 y 9) · commit: pendiente
 - [ ] T4 · S6, S7, S9 · Implementar `filtrar_por_prioridad` (criterios 8 y 9) · commit: pendiente
