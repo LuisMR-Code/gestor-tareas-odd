@@ -21,5 +21,12 @@ Cómo llenar cada columna:
 Responde en dos o tres líneas cada una:
 
 1. ¿Cuándo elegirías SDD en lugar de ODD?
+Usaría SDD cuando no tengo claro desde el inicio qué hay que construir, o cuando el proyecto es muy grande y varias personas necesitan revisar y aprobar el diseño antes de programar. Como aquí ya teníamos todas las reglas exactas y el proyecto era pequeño, ODD fue mucho más rápido y gastó menos tokens.
+
 2. Si la sesión se hubiera cortado a la mitad de la Tarea B, ¿qué te habría servido más para retomarla: los documentos, el historial de Git o la memoria del agente? ¿Por qué?
+
+Me habría servido más el archivo `odd/tasks/prioridad.md` junto con los commits de Git. El documento tiene el checklist de lo que ya se hizo y lo que falta, y los commits confirman qué partes del código ya funcionan sin depender de que el agente recuerde la sesión anterior.
+
 3. ¿En qué momento tuviste que corregir al agente y qué habría pasado si no lo hubieras hecho?
+
+No tuve que corregir al agente mientras programaba porque entendió bien qué hacer en ambas tareas y escribió los tests primero. Solo estuve atento a revisar que no subiera la carpeta `.atl/` al commit y a probar la página yo mismo en el navegador; sin esa revisión, se me habría podido pasar algún fallo visual o subir archivos basura al repo.
