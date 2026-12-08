@@ -154,6 +154,21 @@ def ordenar_por_prioridad(tareas):
     )
 
 
+def filtrar_por_prioridad(tareas, prioridad):
+    """Devuelve una lista nueva solo con las tareas de esa prioridad.
+
+    Reglas:
+    - La prioridad se valida como en agregar(): alta, media o baja, sin
+      importar mayúsculas ni espacios en los extremos. Si no es válida,
+      ValueError("La prioridad debe ser alta, media o baja").
+    - Las tareas mantienen el orden que tenían.
+    - Una tarea sin la clave "prioridad" cuenta como "media".
+    - La lista recibida no cambia.
+    """
+    prioridad = _validar_prioridad(prioridad)
+    return [tarea for tarea in tareas if tarea.get("prioridad", "media") == prioridad]
+
+
 def limpiar_hechas(tareas):
     """Quita de la lista todas las tareas hechas y las devuelve.
 
