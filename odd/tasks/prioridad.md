@@ -27,7 +27,7 @@ Criterios de aceptación:
 - [x] T2 · S4, S9 · Implementar `cambiar_prioridad` (criterios 5 y 6) · commit: feat: cambiar la prioridad de una tarea
 - [x] T3 · S5, S7, S9 · Implementar `ordenar_por_prioridad` (criterios 7 y 9) · commit: feat: ordenar tareas por prioridad
 - [x] T4 · S6, S7, S9 · Implementar `filtrar_por_prioridad` (criterios 8 y 9) · commit: feat: filtrar tareas por prioridad
-- [ ] T5 · S8, S9 · Compatibilidad de `almacen.cargar` con archivos antiguos (criterio 10) · commit: pendiente
+- [x] T5 · S8, S9 · Compatibilidad de `almacen.cargar` con archivos antiguos (criterio 10) · commit: feat: leer archivos antiguos con prioridad media
 - [ ] T6 · S10 · Vista web de prioridad (criterios 11 a 16) · commit: pendiente
 
 ## Log

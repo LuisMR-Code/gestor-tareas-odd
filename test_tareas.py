@@ -3,8 +3,11 @@
 Un test por cada regla del docstring de cada función.
 """
 
+import json
+
 import pytest
 
+from almacen import cargar
 from tareas import (
     agregar,
     cambiar_prioridad,
@@ -320,3 +323,21 @@ def test_filtrar_por_prioridad_trata_sin_prioridad_como_media():
     ]
     medias = filtrar_por_prioridad(tareas, "media")
     assert [tarea["id"] for tarea in medias] == [1]
+
+
+# almacen
+
+
+def test_cargar_archivo_antiguo_agrega_prioridad_media(tmp_path):
+    ruta = tmp_path / "tareas.json"
+    ruta.write_text(
+        json.dumps([
+            {"id": 1, "titulo": "Estudiar", "hecha": False},
+            {"id": 2, "titulo": "Leer", "hecha": True, "prioridad": "alta"},
+        ]),
+        encoding="utf-8",
+    )
+    assert cargar(ruta) == [
+        {"id": 1, "titulo": "Estudiar", "hecha": False, "prioridad": "media"},
+        {"id": 2, "titulo": "Leer", "hecha": True, "prioridad": "alta"},
+    ]
