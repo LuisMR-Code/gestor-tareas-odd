@@ -1,6 +1,6 @@
 # Prioridad de las tareas
 
-Feature: prioridad · Estado: en curso
+Feature: prioridad · Estado: completada
 
 ## Specs
 
@@ -17,9 +17,9 @@ Feature: prioridad · Estado: en curso
 
 Criterios de aceptación:
 
-- [ ] Los nombres de funciones y los mensajes de error coinciden literalmente con `TAREA-B.md`.
-- [ ] `python -m pytest` en verde, con tests que cubren los criterios 1 a 10.
-- [ ] (Opcional) La vista web cumple los criterios 11 a 16.
+- [x] Los nombres de funciones y los mensajes de error coinciden literalmente con `TAREA-B.md`.
+- [x] `python -m pytest` en verde, con tests que cubren los criterios 1 a 10.
+- [x] (Opcional) La vista web cumple los criterios 11 a 16.
 
 ## Tasks
 
@@ -28,10 +28,11 @@ Criterios de aceptación:
 - [x] T3 · S5, S7, S9 · Implementar `ordenar_por_prioridad` (criterios 7 y 9) · commit: feat: ordenar tareas por prioridad
 - [x] T4 · S6, S7, S9 · Implementar `filtrar_por_prioridad` (criterios 8 y 9) · commit: feat: filtrar tareas por prioridad
 - [x] T5 · S8, S9 · Compatibilidad de `almacen.cargar` con archivos antiguos (criterio 10) · commit: feat: leer archivos antiguos con prioridad media
-- [ ] T6 · S10 · Vista web de prioridad (criterios 11 a 16) · commit: pendiente
+- [x] T6 · S10 · Vista web de prioridad (criterios 11 a 16) · commit: feat: vista web con prioridad, orden y filtros
 
 ## Log
 
 - **L1** Pedido original, literal: "Implementa la feature que describe @TAREA-B.md. Los criterios 1 a 10 y 17 son obligatorios; los de la vista web (11 a 16) son opcionales: hazlos solo si terminas los obligatorios."
 - **L2** Clasificación: sustancial, por varias unidades de trabajo. Documento creado antes del primer cambio de código.
 - **L3** El test `test_agregar_devuelve_la_tarea_y_la_pone_al_final` se actualiza para incluir `"prioridad": "media"` porque el criterio 3 cambia el contrato de `agregar`; es un cambio de requisito, no un test cambiado para que pase.
+- **L4** Los criterios opcionales 11 a 16 se implementaron después de tener los obligatorios en verde. La vista usa `ordenar_por_prioridad()` para mostrar sin tocar el orden guardado en `tareas.json`, y `filtrar_por_prioridad()` para el filtro; una prioridad inválida en la URL muestra el aviso rojo y no filtra. Verificado con peticiones HTTP locales, incluido un `tareas.json` antiguo.
