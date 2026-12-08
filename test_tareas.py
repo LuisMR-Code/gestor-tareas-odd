@@ -5,7 +5,14 @@ Un test por cada regla del docstring de cada función.
 
 import pytest
 
-from tareas import agregar, completar, editar, eliminar, limpiar_hechas
+from tareas import (
+    agregar,
+    cambiar_prioridad,
+    completar,
+    editar,
+    eliminar,
+    limpiar_hechas,
+)
 
 
 def tareas_de_ejemplo():
@@ -232,3 +239,27 @@ def test_agregar_prioridad_no_valida_da_error(prioridad):
     with pytest.raises(ValueError, match="La prioridad debe ser alta, media o baja"):
         agregar(tareas, "Leer", prioridad)
     assert tareas == []
+
+
+# cambiar_prioridad
+
+
+def test_cambiar_prioridad_cambia_solo_la_prioridad_y_devuelve_la_tarea():
+    tareas = tareas_de_ejemplo()
+    tarea = cambiar_prioridad(tareas, 2, "  BAJA ")
+    assert tarea == {"id": 2, "titulo": "Leer", "hecha": True, "prioridad": "baja"}
+    assert tareas[1] == tarea
+
+
+def test_cambiar_prioridad_id_inexistente_da_error():
+    tareas = tareas_de_ejemplo()
+    with pytest.raises(ValueError, match="No existe la tarea 99"):
+        cambiar_prioridad(tareas, 99, "alta")
+    assert tareas == tareas_de_ejemplo()
+
+
+def test_cambiar_prioridad_no_valida_no_cambia_la_tarea():
+    tareas = tareas_de_ejemplo()
+    with pytest.raises(ValueError, match="La prioridad debe ser alta, media o baja"):
+        cambiar_prioridad(tareas, 1, "urgente")
+    assert tareas == tareas_de_ejemplo()

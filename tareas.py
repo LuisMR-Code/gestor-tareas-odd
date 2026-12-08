@@ -121,6 +121,23 @@ def editar(tareas, id_tarea, titulo):
     return tarea
 
 
+def cambiar_prioridad(tareas, id_tarea, prioridad):
+    """Cambia la prioridad de la tarea y la devuelve.
+
+    Reglas:
+    - Si no existe una tarea con ese id: ValueError con el mensaje
+      "No existe la tarea 7" (con el id que se pidió).
+    - La prioridad se valida como en agregar(): alta, media o baja, sin
+      importar mayúsculas ni espacios en los extremos. Si no es válida,
+      ValueError("La prioridad debe ser alta, media o baja") y la tarea
+      no cambia.
+    - No cambia el id, el título ni si la tarea está hecha.
+    """
+    tarea = _buscar(tareas, id_tarea)
+    tarea["prioridad"] = _validar_prioridad(prioridad)
+    return tarea
+
+
 def limpiar_hechas(tareas):
     """Quita de la lista todas las tareas hechas y las devuelve.
 
