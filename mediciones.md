@@ -2,10 +2,10 @@
 
 Completa una fila por tarea. Mide desde tu primer prompt hasta tener todos los tests en verde y el último commit hecho.
 
-| Tarea | Método | Minutos | Tokens | Archivos de documentación creados | Tests en verde | Commits | ¿El agente clasificó bien? |
-|---|---|---|---|---|---|---|---|
-| A (bug) | ODD |  |  |  |  |  |  |
-| B (prioridad) | ODD / SDD (borra el que no usaste) |  |  |  |  |  |  |
+| Tarea         | Método | Minutos | Tokens | Archivos de documentación creados | Tests en verde | Commits | ¿El agente clasificó bien?     |
+| ------------- | ------ | ------- | ------ | --------------------------------- | -------------- | ------- | ------------------------------ |
+| A (bug)       | ODD    | 1m 23s  | 38.317 | 0                                 | sí, 25         | 1       | sí (pequeño, sin documento)    |
+| B (prioridad) | ODD    | 8m 8s   | 60.174 | 1 (`odd/tasks/prioridad.md`)      | sí, 43         | 7       | sí (sustancial, con documento) |
 
 Cómo llenar cada columna:
 
