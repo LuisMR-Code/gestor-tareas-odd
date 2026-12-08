@@ -12,6 +12,7 @@ from tareas import (
     editar,
     eliminar,
     limpiar_hechas,
+    ordenar_por_prioridad,
 )
 
 
@@ -21,6 +22,16 @@ def tareas_de_ejemplo():
         {"id": 1, "titulo": "Estudiar", "hecha": False},
         {"id": 2, "titulo": "Leer", "hecha": True},
         {"id": 3, "titulo": "Practicar", "hecha": False},
+    ]
+
+
+def tareas_con_prioridades():
+    """Devuelve tareas con prioridades surtidas para ordenar y filtrar."""
+    return [
+        {"id": 1, "titulo": "Estudiar", "hecha": False, "prioridad": "baja"},
+        {"id": 2, "titulo": "Leer", "hecha": True, "prioridad": "alta"},
+        {"id": 3, "titulo": "Practicar", "hecha": False, "prioridad": "media"},
+        {"id": 4, "titulo": "Repasar", "hecha": False, "prioridad": "alta"},
     ]
 
 
@@ -263,3 +274,23 @@ def test_cambiar_prioridad_no_valida_no_cambia_la_tarea():
     with pytest.raises(ValueError, match="La prioridad debe ser alta, media o baja"):
         cambiar_prioridad(tareas, 1, "urgente")
     assert tareas == tareas_de_ejemplo()
+
+
+# ordenar_por_prioridad
+
+
+def test_ordenar_por_prioridad_ordena_y_no_cambia_la_lista():
+    tareas = tareas_con_prioridades()
+    ordenadas = ordenar_por_prioridad(tareas)
+    assert [tarea["id"] for tarea in ordenadas] == [2, 4, 3, 1]
+    assert [tarea["id"] for tarea in tareas] == [1, 2, 3, 4]
+
+
+def test_ordenar_por_prioridad_trata_sin_prioridad_como_media():
+    tareas = [
+        {"id": 1, "titulo": "Sin prioridad", "hecha": False},
+        {"id": 2, "titulo": "Alta", "hecha": False, "prioridad": "alta"},
+        {"id": 3, "titulo": "Baja", "hecha": False, "prioridad": "baja"},
+        {"id": 4, "titulo": "Media", "hecha": False, "prioridad": "media"},
+    ]
+    assert [tarea["id"] for tarea in ordenar_por_prioridad(tareas)] == [2, 1, 4, 3]

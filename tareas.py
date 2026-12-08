@@ -24,6 +24,7 @@ def _validar_titulo(titulo):
 
 
 PRIORIDADES = ("alta", "media", "baja")
+ORDEN_PRIORIDADES = {"alta": 0, "media": 1, "baja": 2}
 
 
 def _validar_prioridad(prioridad):
@@ -136,6 +137,21 @@ def cambiar_prioridad(tareas, id_tarea, prioridad):
     tarea = _buscar(tareas, id_tarea)
     tarea["prioridad"] = _validar_prioridad(prioridad)
     return tarea
+
+
+def ordenar_por_prioridad(tareas):
+    """Devuelve una lista nueva ordenada por prioridad.
+
+    Reglas:
+    - Primero las tareas "alta", después las "media" y al final las "baja".
+    - Las tareas con la misma prioridad mantienen el orden que tenían.
+    - Una tarea sin la clave "prioridad" cuenta como "media".
+    - La lista recibida no cambia.
+    """
+    return sorted(
+        tareas,
+        key=lambda tarea: ORDEN_PRIORIDADES.get(tarea.get("prioridad", "media"), 1),
+    )
 
 
 def limpiar_hechas(tareas):
